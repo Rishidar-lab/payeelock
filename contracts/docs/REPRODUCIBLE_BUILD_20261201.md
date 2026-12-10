@@ -94,3 +94,24 @@ missing/incorrect version a hard error rather than silent drift.
 - `bytecode_hash = "ipfs"` is left as-is (default): the trailing CBOR metadata hash is retained, so the
   artifact still carries metadata. It was **not** switched to `"none"` because that would change the
   bytecode bytes and break the "no change" property proven in §4.
+
+
+---
+
+## ADDENDUM 2026-12-10 — dependency pinning + clean-clone metadata note
+
+This repository builds against pinned submodules:
+- `contracts/lib/openzeppelin-contracts` @ `cab19933` (OpenZeppelin 5.7.0).
+- **forge-std is not a top-level dependency** — it resolves from OpenZeppelin's own nested submodule
+  `lib/openzeppelin-contracts/lib/forge-std` @ `1801b054` (forge-std **v1.14.0**), via the auto-generated
+  remapping `forge-std/=lib/openzeppelin-contracts/lib/forge-std/src/`. Clone with
+  `git clone --recurse-submodules` (or `git submodule update --init --recursive`) so it is present.
+
+**Clean-clone bytecode note.** The creation-bytecode sha256 recorded above (`c686d39e…`) includes the
+trailing CBOR metadata, which under `bytecode_hash = "ipfs"` embeds build-path/metadata content and so
+varies with where the repo is cloned. The **runtime executable code is identical** across clones:
+PaymentRouter deployed-bytecode **code-minus-metadata sha256 = `88df9271d46af353…`** is the stable,
+reproducible artifact (verified byte-identical between this release and the original verified checkout).
+A clean clone built at a different path reproduces the same *code* with a different ~54-byte metadata
+tail. For a fully path-independent full-bytecode hash, build with `bytecode_hash = "none"` (that changes
+the bytes, so it is not the verified-config default). 89/89 tests pass at these pins.

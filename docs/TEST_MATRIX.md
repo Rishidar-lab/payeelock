@@ -37,7 +37,7 @@ Evidence: `evidence/FOUNDRY_GAS_REPORT_*.txt`, `LAST_TEST_RESULTS.md`.
 | T13 | Cancelled rotation | PaymentRouterTests (`test_T13_cancelledRotation_oldBindingStillSettles`) + PayeeRegistryTests | PASS |
 | T14 | Rotated signer rejects old signature | PaymentRouterTests (`test_T14_rotatedSigner_rejectsOldSignature`) | PASS |
 | T15 | Invoice payout mismatch | PaymentRouterTests (`test_T15_invoicePayoutMismatch_rejected`) | PASS |
-| T16 | Verification without archived historical state | verifier/ (`test_missing_invoice_json`, etc.) | PASS (18/18) |
+| T16 | Verification without archived historical state | verifier/ (`test_missing_invoice_json`, etc.) | PASS |
 | T17 | Missing receipt or RPC failure is INCONCLUSIVE | verifier/ (`test_rpc_failure`, `test_receipt_missing`) | PASS |
 | T18 | Forged event and wrong Transfer rejected | verifier/ (`test_forged_event_no_transfer`, `test_wrong_router`, `test_wrong_token`) | PASS |
 | T19 | Direct token donation cannot violate per-router-call custody accounting | PaymentRouterTests (`test_T19_donationToRouter_inert`) | PASS |

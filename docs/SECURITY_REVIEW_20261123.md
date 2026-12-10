@@ -115,7 +115,7 @@ Issue: none.
 - All four screens use real on-chain reads (publicClient.readContract).
 - No mocked success: Payment Console shows `status` from `getTransactionReceipt`; Receipt screen verifies receipts.
 - No fake balances: balances via `readToken('balanceOf', [wallet])`.
-- Network banner: "AEVUM TESTNET — ... Real token settlement requires owner approval (see the repo status notes). PayeeLock — Confirmation of Payee MVP. Testnet-only. Original code by Liena." — hmm, let me re-check styles.css for the banner — `banner-testnet` — contains the AEVUM TESTNET text ✓.
+- Network banner: "AEVUM TESTNET — ... Real token settlement requires owner approval (see the repo status notes). PayeeLock — Confirmation of Payee MVP. Testnet-only. Original code by Liena." Banner text confirmed in `styles.css` (`banner-testnet`) ✓.
 - Keyboard accessibility: standard buttons/inputs ✓; mobile responsive CSS ✓.
 - Dead buttons: checked in review — all buttons have actions; disabled states have reasons (fallback: review notes).
 - Action requirements from §8 (grantAgent + payFor) present on Screen 3.

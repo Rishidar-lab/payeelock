@@ -36,7 +36,7 @@ Jen's doc was not locally accessible; this document follows the prompt constrain
    Settlement commitment = `keccak256(abi.encode(digest, payeeId, bindingVersion,
    payout, token, amount, payer))` (verified by unit tests + web app).
 
-8. **Event/topic limits** (0.8.34): 3 indexed args per event (topic0 + 3) —
+8. **Event/topic limits** (EVM language limit): 3 indexed args per event (topic0 + 3) —
    PaymentSettled declares 3 indexed; rest non-indexed.
 
 9. **Verifier architecture** (§11): Python stdlib + pycryptodome (keccak);

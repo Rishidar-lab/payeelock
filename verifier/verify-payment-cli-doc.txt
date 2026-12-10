@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""PayeeLock — Independent receipt verifier (Aevum Builder Challenge #1 §11).
+
+Usage:
+    verify-payment --tx <tx-hash> --invoice <invoice.json> [options]
+
+Options:
+    --tx <hash>                 Settlement transaction hash (required).
+    --invoice <file>            Invoice JSON file (required).
+    --rpc-url <url>             RPC URL (default: https://rpc-test.qday.info).
+    --manifest <file>           Deployment manifest (default: deployments/aevum-testnet-manifest.json).
+    --min-confirmations <n>     Minimum confirmations to accept (default: 1).
+    --json / --no-json          Print JSON result (default: --json).
+
+Exit codes (§11):
+    0 = PASS, 1 = FAIL, 2 = INCONCLUSIVE (never prints PASS).
+
+Invoice JSON fields (§7):
+    payeeId, bindingVersion, payout, token, amount, payer, invoiceRef, expiry, nonce
+
+Output: JSON result on stdout; readable terminal summary on stderr.
+"""
+from verify_payment import main
+
+if __name__ == "__main__":
+    raise SystemExit(main())

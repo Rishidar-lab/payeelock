@@ -1,0 +1,30 @@
+# PayeeLock — contracts/foundry.toml (Aevum Builder Challenge #1)
+# Reproducible build: the Solidity compiler is PINNED (solc/evm_version below).
+# Rationale + evidence: docs/REPRODUCIBLE_BUILD_20261201.md.
+# 0.8.36 is the exact compiler forge auto-selected for the verified candidate
+# 1ce7add (61/61 tests). Pinning it changes NO bytecode (creation/runtime sha256
+# identical pre/post pin) and is byte-equivalent to 0.8.34 (verified 2026-12-01).
+# Aevum on-chain bytecode feasibility was verified with these settings (evm=prague).
+
+[profile.default]
+src = "src"
+test = "test"
+script = "script"
+out = "out"
+libs = ["lib"]
+optimizer = true
+optimizer_runs = 200
+via_ir = true
+# --- reproducibility pin (2026-12-01, branch jen/payeelock-solc-pin-20261201) ---
+solc = "0.8.36"           # exact compiler version (was silently auto-detected)
+auto_detect_solc = false  # fail loudly if 0.8.36 is absent instead of drifting
+evm_version = "prague"    # evm version the verified build already resolved to
+
+[profile.default.fuzz]
+runs = 1000
+max_depth = 3
+
+[rpc_endpoints]
+aevum_testnet = "https://rpc-test.qday.info"
+aevum_testnet_ws = "wss://rpc-test.qday.info"
+local_aevum = "http://127.0.0.1:8545"

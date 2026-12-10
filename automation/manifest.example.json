@@ -1,0 +1,39 @@
+{
+  "run_id": "aevum-testnet-proposal-20261123",
+  "git_commit": "d49c77b34813f1cd40798f29f6e861e3847fbb32",
+  "chain_id": 44005,
+  "rpc_url": "https://rpc-test.qday.info",
+  "token_contract": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "deployer_address": "PENDING_OWNER_PUBLIC_TEST_ADDRESS",
+  "authorized_contracts": ["PENDING_PAYEE_REGISTRY", "PENDING_PAYMENT_ROUTER"],
+  "allowlisted_recipients": ["PENDING_PAYOUT_ADDRESS"],
+  "signer_roles": {
+    "owner_deployer": "PENDING",
+    "payee": "PENDING",
+    "attester": "PENDING",
+    "agent": "PENDING",
+    "verifier": "READ_ONLY"
+  },
+  "max_transactions": 12,
+  "max_total_gas_tqday": 0.05,
+  "max_total_transfer_tusd8": 2.5,
+  "max_single_transfer_tusd8": 2.5,
+  "authorization_note": "Aggregate cap raised 1.00->2.50 tUSD8 per owner written approval 2026-12-07 (PayeeLock Aevum demo only). approved:true is set at deploy time with the real deployer/payout/contract addresses + bytecode hashes.",
+  "expected_transaction_types": [
+    "deploy_registry", "deploy_router", "authorize_attester", "register_payee",
+    "approve_bounded", "pay_invoice", "grant_agent", "revoke_agent", "schedule_rotation"
+  ],
+  "bytecode_hashes": {
+    "PayeeRegistry": "PENDING_0x64_HEX",
+    "PaymentRouter": "PENDING_0x64_HEX"
+  },
+  "confirmation_policy": ">=1 confirmation; receipt status verified; no claim of absolute finality",
+  "retry_policy": "query known hash + nonce before any retry; never blind resend",
+  "timeout_policy": "bounded polling, 15s RPC timeout, 5min per receipt",
+  "stop_conditions": [
+    "chain id != 44005", "gas cap exceeded", "transfer cap exceeded",
+    "unexpected token address", "deployment revert", "signer unavailable",
+    "receipt disappearance or inconsistent journal state"
+  ],
+  "approved": false
+}

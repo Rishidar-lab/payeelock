@@ -1,0 +1,27 @@
+{
+  "name": "payeelock-web",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PayeeLock \u2014 Aevum Builder Challenge #1 \u2014 Confirmation-of-Payee web console (testnet-only build).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "test:build": "vite build --logLevel warn",
+    "test": "node --test tests/payflow.test.ts",
+    "test:browser": "python3 tests/console_browser_check.py"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.7",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  }
+}

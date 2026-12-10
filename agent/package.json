@@ -1,0 +1,15 @@
+{
+  "name": "payeelock-agent",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PayeeLock — deterministic agent payment proposal demo (prompt §13). Original by Liena.",
+  "type": "module",
+  "scripts": {
+    "run:A": "node agent.mjs --case A",
+    "run:E": "node agent.mjs --case E",
+    "demo": "bash test-agent-demo.sh"
+  },
+  "dependencies": {
+    "viem": "^2.21.0"
+  }
+}

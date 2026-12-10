@@ -1,0 +1,56 @@
+# PayeeLock — .gitignore
+node_modules/
+artifacts/
+cache/
+out/
+dist/
+*.log
+!docs/*.md
+.env
+.env.local
+# deployments/ contains generated manifests (deployed addresses).
+# Local test fixtures for testnet deployment are NOT secrets; keep them in evidence/ where appropriate.
+secrets/
+*.pem
+*.key
+__pycache__/
+*.pyc
+# Local dev
+.vite/
+.vitest/
+# Foundry script broadcast dirs (read-only artifacts)
+broadcast/
+broadcasts/
+cache/
+# Deployment manifest outputs (gitignore; placeholders in web/public committed)
+deployments/aevum-testnet-manifest.json
+# Temporary proof files
+*.bak
+*.tmp
+# Coverage
+coverage/
+lcov.info
+.nyc_output
+# Editor
+.vscode/
+.idea/
+# PayeeLock — wallet/keystore protection policy (defensive, in addition to OS permissions)
+
+# Real wallet material lives OUTSIDE the repo (~/.local/share/payeelock-test-wallet).
+# These patterns prevent accidental commit/export if anyone copies files into the tree.
+*.keystore
+UTC--*.json
+keystore/
+keystores/
+.wallet/
+wallet/
+*private*key*
+*mnemonic*
+*seed*phrase*
+*recovery*phrase*
+signed-*.json
+public-meta.json
+
+# Note: the agent must not read these files even when they are on disk.
+# Filesystem permissions alone do NOT isolate secrets from another process
+# running as the same Unix user; encryption + human-only password entry is required.

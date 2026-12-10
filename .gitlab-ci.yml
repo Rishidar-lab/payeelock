@@ -1,0 +1,33 @@
+# PayeeLock — GitLab CI — LOCAL TESTS ONLY.
+# No signing secrets. No public-network deploy on any branch or pull request.
+# Enabled only after public source hosting is approved (separate gate).
+
+stages: [verify]
+
+variables:
+  FOUNDRY_PROFILE: default
+
+local-quality-gate:
+  stage: verify
+  image: ubuntu:24.04
+  before_script:
+    - apt-get update -qq && apt-get install -y -qq curl git python3 python3-pip nodejs npm build-essential
+    - curl -L https://foundry.paradigm.xyz | bash
+    - export PATH="$HOME/.foundry/bin:$PATH"
+    - foundryup
+    - python3 -m pip install --break-system-packages pycryptodome
+  script:
+    - cd contracts && forge build && forge test && cd ..
+    - python3 -m unittest discover -s verifier -v
+    - cd web && npm ci && npm run build && cd ..
+    - ./scripts/payeelock-e2e.sh --network anvil --mode full --run-id ci-local
+    - ./scripts/payeelock-e2e.sh --network aevum --mode preflight --run-id ci-preflight
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH'
+  artifacts:
+    paths:
+      - evidence/runs/
+    expire_in: 1 week
+
+# Explicitly forbidden in CI: TESTNET_EXECUTE, --broadcast, PRIVATE_KEY env vars, faucet automation.

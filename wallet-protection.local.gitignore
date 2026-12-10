@@ -1,0 +1,20 @@
+# PayeeLock — wallet/keystore protection policy (defensive, in addition to OS permissions)
+
+# Real wallet material lives OUTSIDE the repo (~/.local/share/payeelock-test-wallet).
+# These patterns prevent accidental commit/export if anyone copies files into the tree.
+*.keystore
+UTC--*.json
+keystore/
+keystores/
+.wallet/
+wallet/
+*private*key*
+*mnemonic*
+*seed*phrase*
+*recovery*phrase*
+signed-*.json
+public-meta.json
+
+# Note: the agent must not read these files even when they are on disk.
+# Filesystem permissions alone do NOT isolate secrets from another process
+# running as the same Unix user; encryption + human-only password entry is required.

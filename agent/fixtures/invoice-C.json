@@ -1,0 +1,12 @@
+{
+  "payeeId": "0xd17a9c79f426608dae2e3e2fd1ef10faa17d9ef5d629690467f59f2ef4bf21fe",
+  "bindingVersion": 1,
+  "payout": "0x2101aC94d6D6dC571D98Ecad7f16766abECbAE4f",
+  "token": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "amount": 2600000,
+  "payer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "invoiceRef": "0xdc4dd2c8e17660f882802e7c6fbb89882c56bb839449ef0d67f9883d821da81f",
+  "expiry": 4102444800,
+  "nonce": 9001,
+  "signature": "0x0dd644f1060fc762553bd8d21528409adb03eedaa042a6f8f6526b37336cf7b120731f10dfc64fee678bf6d61867c3c2c5e02ce9e766306d6feace33403a479f1b"
+}

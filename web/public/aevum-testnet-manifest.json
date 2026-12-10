@@ -1,0 +1,9 @@
+{
+  "chainId": 44005,
+  "rpc": "https://rpc-test.qday.info",
+  "explorer": "https://explorer-test.qday.info",
+  "usdt8": "0x456569838f1d43009A91ebA4263147Afd7233483",
+  "registry": "",
+  "router": "",
+  "status": "PENDING_APPROVAL — run scripts/deploy.sh after human sign-off (§24). App shows ROUTER_NOT_DEPLOYED until addresses are present."
+}

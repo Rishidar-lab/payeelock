@@ -6,7 +6,7 @@ Date 2026-11-23. Branch `automation/e2e-harness` (isolated from the verified bas
 
 | Command | Mode | Effect |
 | --- | --- | --- |
-| `./scripts/payeelock-e2e.sh --network anvil --mode full` | LOCAL | Anvil lifecycle + 55/55 Foundry + scenarios A–E + verifier 23/23 + independent receipt check + evidence |
+| `./scripts/payeelock-e2e.sh --network anvil --mode full` | LOCAL | Anvil lifecycle + 89/89 Foundry + scenarios A–E + verifier 35/35 + independent receipt check + evidence |
 | `./scripts/payeelock-e2e.sh --network aevum --mode preflight` | TESTNET_PREFLIGHT | Read-only RPC/token/gas/signer checks; no broadcast |
 | `./scripts/payeelock-e2e.sh --network aevum --mode execute --manifest <approved>` | TESTNET_EXECUTE | Approval-gated; BLOCKED without approved manifest + external signer |
 | `./scripts/verify-evidence.sh --run-id <id>` | VERIFY | Read-only receipt/event/balance reconciliation; exit 0/1/2 |

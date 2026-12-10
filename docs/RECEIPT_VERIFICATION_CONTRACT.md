@@ -10,7 +10,7 @@ Contractual definitions of the verifier's behavior (prompt §7, §11), after the
 | 1 | FAIL | Evidence positively contradicts the claim or is malformed/mismatched |
 | 2 | INCONCLUSIVE | Evidence unavailable/incomplete/ambiguous; **never prints PASS** |
 
-Exit codes 0/1/2 are contractual; verifier tests `verifier/test_verify_payment.py` (23 tests, all passing, evidence/VERIFIER_RESULTS.txt).
+Exit codes 0/1/2 are contractual; verifier tests `verifier/test_verify_payment.py` (35 tests, all passing; evidence/VERIFIER_RESULTS.txt).
 
 ## PASS (exit 0) — every check must pass
 
@@ -64,7 +64,7 @@ Exit codes 0/1/2 are contractual; verifier tests `verifier/test_verify_payment.p
 - `INCONCLUSIVE` never prints `PASS` (§11).
 - `--min-confirmations` default 1.
 
-## Regressions (23 unit tests, all passing)
+## Regressions (COMPLETE-AND-VERIFY pass: 23 unit tests; suite since grown to 35 — see docs/TEST_MATRIX.md)
 
 New in "COMPLETE AND VERIFY" pass: `test_wrong_payer`, `test_wrong_recipient`,
 `test_commitment_mismatch_on_chain`, `test_malformed_invoice_json`,

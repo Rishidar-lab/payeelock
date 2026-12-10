@@ -28,7 +28,7 @@ three registries: **Identity**, Reputation, Validation. A Confirmation-of-Payee 
 | `contracts/test/erc8004/IdentityRegistry.t.sol` (19) · `contracts/test/PayeeIdentityBinderTests.t.sol` (9) | Positive + negative coverage. |
 
 **Design choice — additive, not a core rewrite.** The verified `PayeeRegistry` / `PaymentRouter`
-(61/61 contract tests, pinned solc 0.8.36, the attester-authorization fix) are **unchanged**.
+(the 61 core contract tests, pinned solc 0.8.36, the attester-authorization fix) are **unchanged**; the ERC-8004 suites add 28 tests for a current total of **89/89**.
 ERC-8004 identity is layered on top: the payer / web app / verifier calls `binder.confirmPayee()`
 *before* paying to confirm the payee's identity through ERC-8004. This keeps the deadline-critical
 settlement contract byte-for-byte as reviewed.

@@ -23,7 +23,7 @@ States: PASS / FAIL / UNKNOWN / BLOCKED / NOT RUN. Every non-trivial claim has e
 | OR-7 | Functional deployment/demo or runnable artifact | qday.io/builder-challenge | PARTIAL | Local anvil demo works; web/dist built; testnet NOT RUN. |
 | OR-8 | Architecture + workflow documentation | qday.io/builder-challenge | PASS | docs/ (12 files). |
 | OR-9 | Accurate technical integration evidence | qday.io/builder-challenge | PARTIAL | Local evidence only (agent demo evidence); testnet evidence NOT RUN. |
-| OR-10 | Security & trust controls | qday.io; dora "Safety, trust and controls" | PASS (local) | Adversarial tests 55/55; THREAT_MODEL/KNOWN_LIMITATIONS. Testnet controls verified when deployed. |
+| OR-10 | Security & trust controls | qday.io; dora "Safety, trust and controls" | PASS (local) | Full Foundry suite 89/89 (incl. adversarial X01–X20); THREAT_MODEL/KNOWN_LIMITATIONS. Testnet controls verified when deployed. |
 | OR-11 | One-click wallet setup on Aevum | wiki chains | PASS | EIP-3085 params verified against wiki (§3). |
 | OR-12 | Submit via DoraHacks platform | dora detail | BLOCKED | Registration + submission not yet performed; see OR-P. |
 | OR-13 | Deadlines: 11 Dec 08:00 UTC (16:00 HKT), 13:30 IST | wiki chains; dora detail | PASS | Both pages agree (2026-12-11). |

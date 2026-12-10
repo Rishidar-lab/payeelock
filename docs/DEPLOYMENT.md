@@ -32,7 +32,7 @@ PAYEELOCK_DEPLOYER_PRIVATE_KEY=0x<disposable-test-wallet-key> ./scripts/deploy.s
 
 Capture after deploy (§16): deployment tx hashes (broadcast receipts in `broadcasts/`),
 actual deployed addresses, block numbers, configuration, compiler version
-(0.8.34), optimization settings (runs=200), verification links, deployment manifest,
+(0.8.36), optimization settings (runs=200), verification links, deployment manifest,
 RPC/chain checks, test-token balances, application URL (web/dist + `npm run preview`).
 
 ## Blockscout verification (§16)

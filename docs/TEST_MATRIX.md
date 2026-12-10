@@ -82,7 +82,7 @@ allows inert donations; INV-C1 requires net-zero during settlement.
 
 ## Test results summary
 
-- Foundry: **61/61 PASS** (PayeeRegistryTests 18 + PaymentRouterTests 25 + PaymentRouterAdversarialTests 9 + PayeeLockInvariants 5 + PaymentRouterFuzzTests 4). (55 before the 2026-11-30 attester-authorization fix.)
+- Foundry: **89/89 PASS** — core 61 (PayeeRegistryTests 18 + PaymentRouterTests 25 + PaymentRouterAdversarialTests 9 + PayeeLockInvariants 5 + PaymentRouterFuzzTests 4) + ERC-8004 28 (erc8004/IdentityRegistryTests 19 + PayeeIdentityBinderTests 9). (55 before the 2026-11-30 attester-authorization fix; 61 before the 2026-12-05 ERC-8004 identity integration.)
 - Verifier: **35/35 OK** (`python3 -m unittest discover -s verifier`), including a recorded real local receipt. (23 before 2026-11-30; those passed while the CLI crashed on real receipts.)
 - Automation: **22/22 OK** (`python3 -m unittest discover -s automation`): signer boundary 12 + scenario expectations 10.
 - Local harness (Anvil): A settles (1 state transition, exact balance deltas); B rejected at proposal (payout check); C reverts `InvalidSignature`; D rejected `PayeeNotRegistered`; E reverts `InvoiceAlreadySettled`. Specific reasons are asserted.

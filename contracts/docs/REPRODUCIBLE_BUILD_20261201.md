@@ -59,7 +59,7 @@ marker/abstract contract; it has no bytecode to pin.)
 
 **Compiler actually used after the pin:** `0.8.36+commit.8a079791` (both live contracts).
 
-## 5. Tests after the pin
+## 5. Tests after the pin (2026-12-01 baseline — current tree 89/89; +28 ERC-8004 tests added 2026-12-05)
 
 ```
 Ran 5 test suites: 61 tests passed, 0 failed, 0 skipped (61 total)
@@ -80,7 +80,7 @@ forge clean && forge build # uses solc 0.8.36 (pinned); errors if 0.8.36 is unav
 # verify creation bytecode:
 jq -r '.bytecode.object' out/PaymentRouter.sol/PaymentRouter.json | sha256sum
 # -> c686d39e7be49f90697b1b269cc5a824816199efcc54628fa6687835e059a614
-forge test -vv               # 61 passed / 0 failed
+forge test -vv               # 89 passed / 0 failed (61 core + 28 ERC-8004, added 2026-12-05)
 ```
 
 If `solc 0.8.36` is not installed, `svm install 0.8.36` (or let foundry fetch it) first; the pin makes a
